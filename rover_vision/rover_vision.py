@@ -15,7 +15,7 @@ from geometry_msgs.msg import Twist
 from sensor_msgs.msg import Image, CompressedImage
 
 from PySide6.QtCore import Qt, QThread, QTimer, Signal
-from PySide6.QtGui import QImage, QPixmap
+from PySide6.QtGui import QImage, QPixmap, QColor, QFont, QPainter
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QLabel, QPushButton, QSlider,
     QVBoxLayout, QHBoxLayout, QGridLayout, QFrame
@@ -107,8 +107,20 @@ def detect_mineral(frame):
     shape = classify_shape(contour)
     annotated = frame.copy()
     cv2.rectangle(annotated, (x, y), (x + w, y + h), (40, 220, 90), 3)
-    cv2.putText(annotated, f"{color} / {shape}", (x, max(24, y - 10)),
-                cv2.FONT_HERSHEY_SIMPLEX, 0.65, (40, 220, 90), 2, cv2.LINE_AA)
+    # OpenCV Hershey fonts do not support Cyrillic and render Russian text as "?".
+    # Draw the label with Qt, which uses a Unicode-capable system font.
+    rgb = cv2.cvtColor(annotated, cv2.COLOR_BGR2RGB)
+    image = QImage(rgb.data, width, height, rgb.strides[0],
+                   QImage.Format_RGB888).copy()
+    painter = QPainter(image)
+    painter.setRenderHint(QPainter.TextAntialiasing, True)
+    painter.setPen(QColor(40, 220, 90))
+    painter.setFont(QFont("Segoe UI", 14, QFont.DemiBold))
+    painter.drawText(x, max(24, y - 10), f"{color} / {shape}")
+    painter.end()
+    rgba = image.convertToFormat(QImage.Format_RGBA8888)
+    pixels = np.frombuffer(rgba.bits(), np.uint8).reshape(height, width, 4)
+    annotated = cv2.cvtColor(pixels, cv2.COLOR_RGBA2BGR)
     return annotated, color, shape
 
 
