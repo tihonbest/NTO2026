@@ -203,14 +203,51 @@ class OperatorWindow(QMainWindow):
     def build_ui(self):
         root = QWidget()
         root.setStyleSheet("""
-            QWidget { background:#10151d; color:#e8edf5; font-family:Arial; }
-            QLabel#heading { font-size:22px; font-weight:700; }
-            QLabel#muted { color:#9aa8ba; }
-            QFrame#panel { background:#1a2330; border:1px solid #2b394b; border-radius:12px; }
-            QPushButton { background:#26364a; border:1px solid #3b5069; border-radius:8px; padding:9px 16px; }
-            QPushButton:pressed { background:#365578; }
-            QSlider::groove:horizontal { height:6px; background:#35465a; border-radius:3px; }
-            QSlider::handle:horizontal { background:#62a8ff; width:16px; margin:-6px 0; border-radius:8px; }
+            QWidget {
+                background: #f0f0f0;
+                color: #202020;
+                font-family: "Segoe UI";
+                font-size: 10pt;
+            }
+            QLabel#heading {
+                font-size: 18px;
+                font-weight: 600;
+                color: #202020;
+            }
+            QLabel#muted {
+                color: #606060;
+            }
+            QFrame#panel {
+                background: #ffffff;
+                border: 1px solid #d1d1d1;
+                border-radius: 0px;
+            }
+            QPushButton {
+                background: #e1e1e1;
+                color: #202020;
+                border: 1px solid #adadad;
+                border-radius: 0px;
+                padding: 6px 12px;
+            }
+            QPushButton:hover {
+                background: #e5f1fb;
+                border-color: #0078d7;
+            }
+            QPushButton:pressed {
+                background: #cce4f7;
+            }
+            QSlider::groove:horizontal {
+                height: 4px;
+                background: #c8c8c8;
+                border: 1px solid #b5b5b5;
+            }
+            QSlider::handle:horizontal {
+                background: #0078d7;
+                border: 1px solid #0063b1;
+                width: 12px;
+                margin: -6px 0;
+                border-radius: 0px;
+            }
         """)
         self.setCentralWidget(root)
         main = QVBoxLayout(root)
@@ -237,7 +274,7 @@ class OperatorWindow(QMainWindow):
         self.camera_view = QLabel("Ожидание изображения камеры…")
         self.camera_view.setAlignment(Qt.AlignCenter)
         self.camera_view.setMinimumSize(560, 420)
-        self.camera_view.setStyleSheet("background:#080b10; border-radius:8px; color:#8795a8;")
+        self.camera_view.setStyleSheet("background:#202020; border:1px solid #a0a0a0; border-radius:0px; color:#ffffff;")
         camera_layout.addWidget(self.camera_view, 1)
         hint = QLabel("Центральная полоса 40% · минимальная площадь объекта 0,5% кадра")
         hint.setObjectName("muted")
@@ -258,7 +295,7 @@ class OperatorWindow(QMainWindow):
         info_layout.addWidget(QLabel("Тип минерала"))
         self.type_label = QLabel("Объект не обнаружен")
         for label in (self.color_label, self.type_label):
-            label.setStyleSheet("font-size:17px; font-weight:600; padding:10px; background:#111923; border-radius:7px;")
+            label.setStyleSheet("font-size:15px; font-weight:600; padding:8px; background:#f7f7f7; color:#202020; border:1px solid #d1d1d1; border-radius:0px;")
         info_layout.addWidget(self.type_label)
         side.addWidget(info)
 
@@ -299,7 +336,7 @@ class OperatorWindow(QMainWindow):
             button.clicked.connect(lambda checked=False, k=key: self.toggle_key(k))
             d.addWidget(button, row, col)
         stop = QPushButton("СТОП")
-        stop.setStyleSheet("background:#783d42; border-color:#a65a60; font-weight:700;")
+        stop.setStyleSheet("background:#f4dddd; color:#8b0000; border:1px solid #c08080; border-radius:0px; font-weight:600;")
         stop.clicked.connect(self.stop_motion)
         d.addWidget(stop, 3, 0, 1, 3)
         side.addWidget(drive)
